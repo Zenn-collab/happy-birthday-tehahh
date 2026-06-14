@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Sayangg</title>
+    <style>
+        :root {
+            --bg-cream: #FAF7F2;
+            --stem-green: #4A5D4E;
+            --lily-pink: #E8C5C8;
+            --soft-blush: #F5E6E8;
+            --text-dark: #2C3531;
+            --cake-color: #f4d0d4;
+            --frosting-color: #ffffff;
+            --candle-color: #7A8B7B;
+            --envelope-bg: #f2dadc;
+            --envelope-flap: #e8c5c8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Live Animated Wallpaper Background with Floating Particles --- */
+        body {
+            background: linear-gradient(-45deg, #ffffff, #f0f2f0, #f5e6e8, #e8c5c8, #f7e1e3);
+            background-size: 400% 400%;
+            animation: liveWallpaper 15s ease infinite;
+            background-attachment: fixed;
+            
+            font-family: 'Georgia', serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes liveWallpaper {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Pure CSS Background Celebration Particles --- */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: floatUp 12s linear infinite;
+        }
+
+        /* Float Up and Sway Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(var(--sway-distance, 50px)) rotate(var(--rot-angle, 360deg));
+                opacity: 0;
+            }
+        }
+
+        /* Custom properties mapped for variation */
+        .particle:nth-child(1)  { left: 10%; --sway-distance: 60px; --rot-angle: 180deg; animation-duration: 14s; animation-delay: 0s; }
+        .particle:nth-child(2)  { left: 25%; --sway-distance: -40px; --rot-angle: 360deg; animation-duration: 18s; animation-delay: 2s; }
+        .particle:nth-child(3)  { left: 40%; --sway-distance: 80px; --rot-angle: 90deg; animation-duration: 13s; animation-delay: 5s; }
+        .particle:nth-child(4)  { left: 55%; --sway-distance: -70px; --rot-angle: -180deg; animation-duration: 16s; animation-delay: 1s; }
+        .particle:nth-child(5)  { left: 70%; --sway-distance: 50px; --rot-angle: 270deg; animation-duration: 15s; animation-delay: 7s; }
+        .particle:nth-child(6)  { left: 85%; --sway-distance: -50px; --rot-angle: 420deg; animation-duration: 17s; animation-delay: 3s; }
+        .particle:nth-child(7)  { left: 15%; --sway-distance: 30px; --rot-angle: -90deg; animation-duration: 12s; animation-delay: 8s; }
+        .particle:nth-child(8)  { left: 35%; --sway-distance: -80px; --rot-angle: 120deg; animation-duration: 19s; animation-delay: 4s; }
+        .particle:nth-child(9)  { left: 65%; --sway-distance: 40px; --rot-angle: 240deg; animation-duration: 14s; animation-delay: 9s; }
+        .particle:nth-child(10) { left: 90%; --sway-distance: -30px; --rot-angle: 310deg; animation-duration: 16s; animation-delay: 6s; }
+
+        /* Container centering layout */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px 100px 20px;
+            z-index: 2; 
+        }
+
+        /* Desktop spacing adjusted to account for the sleeker player */
+        @media (min-width: 901px) {
+            .container {
+                margin-left: 240px; 
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--stem-green);
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #7A8B7B;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+        }
+
+        /* --- Classic 2D CSS Birthday Cake Styling --- */
+        .cake-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            background: var(--cake-color);
+            border-radius: 10px 10px 4px 4px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .cake::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: var(--frosting-color);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .drips {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 5px;
+        }
+
+        .drip {
+            width: 18px;
+            height: 15px;
+            background: var(--frosting-color);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .drip:nth-child(even) {
+            height: 22px;
+        }
+
+        .candle {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 50px;
+            background: linear-gradient(to right, var(--candle-color), #9fb0a0);
+            border-radius: 3px 3px 0 0;
+            z-index: 3;
+        }
+
+        .flame {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 22px;
+            background: radial-gradient(circle at 50% 80%, #fffecc, #ff9d00 60%, #ff4500);
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px rgba(255, 157, 0, 0.7);
+            animation: flicker 1.2s ease-in-out infinite alternate;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-48%) scale(1.08); opacity: 1; box-shadow: 0 0 20px rgba(255, 157, 0, 0.9); }
+        }
+
+        .flame.blown-out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            pointer-events: none;
+        }
+
+        .plate {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 12px;
+            background: #e3dec3;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 1;
+        }
+
+        .hint-text {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* --- Gallery Styling --- */
+        .gallery-title {
+            font-size: 1.4rem;
+            color: var(--stem-green);
+            margin-bottom: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 20px 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+            transform: rotate(-1.5deg);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid #EFEFEF;
+            cursor: pointer;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2.5deg);
+        }
+
+        .polaroid:hover {
+            transform: translateY(-8px) scale(1.02) rotate(-0.5deg);
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.12);
+            z-index: 10;
+        }
+
+        .polaroid:nth-child(even):hover {
+            transform: translateY(-8px) scale(1.02) rotate(1deg);
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid .caption {
+            font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
+            font-size: 1rem;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        /* --- Glassmorphism Main Floating Player --- */
+        .player-card {
+            position: fixed;
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%) translateX(-320px); 
+            width: 260px;
+            
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255,255,255,0.3);
+            text-align: left;
+            color: #3a1c24; 
+            z-index: 101;
+            overflow: hidden; 
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .player-card.active {
+            transform: translateY(-50%) translateX(0); 
+        }
+
+        .player-close-btn {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: rgba(58, 28, 36, 0.6);
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .player-close-btn:hover {
+            color: #3a1c24;
+        }
+
+        .album-art {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .track-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .track-details h3 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1px;
+            color: #3a1c24;
+        }
+
+        .track-details p {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.85rem;
+            color: rgba(58, 28, 36, 0.7);
+        }
+
+        .star-icon {
+            color: rgba(58, 28, 36, 0.6);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .progress-container {
+            margin-bottom: 18px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(58, 28, 36, 0.15);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #3a1c24;
+            border-radius: 2px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .time-stamps {
+            display: flex;
+            justify-content: space-between;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.7rem;
+            color: rgba(58, 28, 36, 0.6);
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 4px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: #3a1c24;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .control-btn:active {
+            transform: scale(0.9);
+        }
+
+        .btn-skip {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .btn-play-pause {
+            width: 42px;
+            height: 42px;
+            background: #3a1c24;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(58, 28, 36, 0.2);
+        }
+
+        /* --- Semi-Transparent Glass Bottom Music Badge --- */
+        .music-pill-badge {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            
+            padding: 10px 22px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #3a1c24; 
+            font-weight: 500;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            z-index: 100;
+            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .music-pill-badge.hidden {
+            opacity: 0;
+            transform: translateX(-50%) translateY(40px);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .music-pill-badge:hover {
+            transform: translateX(-50%) scale(1.03);
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .pill-icon {
+            font-size: 1.1rem;
+            display: inline-block;
+            animation: pulseIcon 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseIcon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* --- Envelope Letter Section --- */
+        .envelope-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background-color: var(--envelope-bg);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid var(--envelope-flap);
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out;
+            z-index: 4;
+        }
+
+        .envelope-folds {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(30deg, rgba(0,0,0,0.02) 50%, transparent 50%),
+                        linear-gradient(-30deg, rgba(0,0,0,0.02) 50%, transparent 50%);
+            border-radius: 0 0 12px 12px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 85px;
+            font-size: 1.6rem;
+            color: #d15c6d;
+            z-index: 5;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+            user-select: none;
+        }
+
+        .envelope-prompt {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.85rem;
+            color: #7a6164;
+            letter-spacing: 1px;
+            font-weight: bold;
+            z-index: 3;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- FIXED: Hidden Container Line Glitch Fix --- */
+        .hidden-letter {
+            width: 90%;
+            max-height: 0;
+            overflow: hidden;
+            background: white;
+            border-radius: 12px;
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), margin-top 0.4s ease, padding 0.4s ease;
+            border: none; /* Removed default layout layer border entirely to clear line artifact */
+            box-shadow: none;
+            z-index: 1;
+        }
+
+        .letter-text {
+            text-align: left;
+            font-size: 1rem;
+            color: #444;
+            white-space: pre-line;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Open States for Envelope */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            transform: scale(0.8) translateY(-20px);
+            opacity: 0;
+        }
+
+        .envelope-wrapper.open .envelope-prompt {
+            opacity: 0;
+        }
+
+        .envelope-wrapper.open .hidden-letter {
+            max-height: 1200px;
+            margin-top: 30px;
+            padding: 30px 25px;
+            border: 1px solid var(--soft-blush); /* Safe wrapper borders only show when expanded */
+            box-shadow: 0 15px 35px rgba(74, 93, 78, 0.08);
+            z-index: 6;
+        }
+
+        .envelope-wrapper.open .letter-text {
+            opacity: 1;
+            transition-delay: 0.3s;
+        }
+
+        .envelope-hint {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.75rem;
+            color: #AAA;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive layout updates for mobile screens */
+        @media (max-width: 900px) {
+            body {
+                padding: 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+            .player-card {
+                position: fixed;
+                top: auto;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%) translateY(400px);
+                margin: 0 auto;
+                width: calc(100% - 40px);
+                max-width: 320px;
+            }
+            .player-card.active {
+                transform: translateX(-50%) translateY(0);
+            }
+            .music-pill-badge {
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .music-pill-badge.hidden {
+                transform: translateX(-50%) translateY(60px);
+            }
+            .container {
+                margin-left: 0;
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- Celebration Background Elements Layer --- -->
+    <div class="bg-particles">
+        <div class="particle" style="font-size: 2rem;">🎈</div>
+        <div class="particle" style="font-size: 1.5rem;">🤍</div>
+        <div class="particle" style="font-size: 1.2rem; color: #E8C5C8;">✨</div>
+        <div class="particle" style="font-size: 1.8rem;">🎈</div>
+        <div class="particle" style="font-size: 1.6rem;">💖</div>
+        <div class="particle" style="font-size: 1rem; color: #7A8B7B;">🌸</div>
+        <div class="particle" style="font-size: 2.2rem;">🎈</div>
+        <div class="particle" style="font-size: 1.4rem;">✨</div>
+        <div class="particle" style="font-size: 1.3rem;">🤍</div>
+        <div class="particle" style="font-size: 1.7rem;">🎉</div>
+    </div>
+
+    <audio id="bg-music" loop autoplay>
+        <source src="butterflies.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- --- Compact Bottom Music Toggle Pill Badge (Glassmorphism look) --- -->
+    <div class="music-pill-badge" id="music-badge" onclick="showFullPlayer()">
+        <span class="pill-icon">🔉</span>
+        <span>Now playing ~ butterflies. - Brent Faiyaz🎵</span>
+    </div>
+
+    <!-- --- Glassmorphism Main Player Card --- -->
+    <div class="player-card" id="player-card">
+        <button class="player-close-btn" onclick="hideFullPlayer()">×</button>
+        <img src="brent.jpg" class="album-art" alt="Album Cover">
+        
+        <div class="track-info">
+            <div class="track-details">
+                <h3>butterflies.</h3>
+                <p>Brent Faiyaz</p>
+            </div>
+            <div class="star-icon">★</div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" onclick="seekAudio(event)">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="time-stamps">
+                <span id="current-time">0:00</span>
+                <span id="total-duration">--:--</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn btn-skip">⏮</button>
+            <button class="control-btn btn-play-pause" onclick="toggleMusic()" id="play-btn">▶</button>
+            <button class="control-btn btn-skip">⏭</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 id="main-greeting">🎉 Happy Birthday, Sayangg🤍 🎉</h1>
+        <p class="subtitle">To my favorite flower in the garden of life.</p>
+
+        <div class="cake-container">
+            <div class="cake" onclick="blowCandle()">
+                <div class="candle">
+                    <div class="flame" id="candle-flame"></div>
+                </div>
+                <div class="drips">
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                </div>
+            </div>
+            <div class="plate"></div>
+        </div>
+        <p class="hint-text">✨ Tap the cake to blow out the candle and make a wish! ✨</p>
+
+        <h2 class="gallery-title">Birthday girl photo dumps 👀🎂</h2>
+        <div class="gallery">
+            <div class="polaroid">
+                <img src="images1.jpg" alt="Memory 1">
+                <div class="caption">Cantik tak i posing cmniiii </div>
+            </div>
+            <div class="polaroid">
+                <img src="images2.jpg" alt="Memory 2">
+                <div class="caption">Senyuman yang boleh membunuh ameer lupi </div>
+            </div>
+            <div class="polaroid">
+                <img src="images3.jpg" alt="Memory 3">
+                <div class="caption">My favorite picture of yuu XD </div>
+            </div>
+            <div class="polaroid">
+                <img src="images4.jpg" alt="Memory 4">
+                <div class="caption">oke itu saja byebyeeee!! </div>
+            </div>
+        </div>
+
+        <div class="envelope-wrapper" id="letter-wrapper">
+            <div class="envelope" onclick="toggleLetter()">
+                <div class="envelope-folds"></div>
+                <div class="heart-seal">🤍</div>
+                <div class="envelope-prompt">TAP TO OPEN</div>
+            </div>
+            
+            <div class="hidden-letter" id="birthday-letter">
+                <p class="letter-text">
+                    Happy birthday, sayang. 🤍
+
+Today is all about you. I just want to take a moment to say thank you for being in my life. Seriously, every single day rasa lagi bermakna sebab ada yuu. 
+
+You have this amazing way of making me smile even on my worst days, and I honestly couldn't ask for a better partner. I love everything about you—your smile, your laugh, and how kind you are.
+
+On your special day, my only wish is for you to be happy. May all your dreams come true, and please know that whatever happens, I'll always be here, right by your side, supporting you 100%.
+
+Happy birthday again, my favorite human. I love you so much much much much much much much and more more more more more (xsey kaloh). ✨
+                </p>
+            </div>
+            <p class="envelope-hint">(You can tap the letter or envelope to close it back up)</p>
+        </div>
+
+        <footer>MADE WITH LOVE JUST FOR YOU SAYANGGG!!</footer>
+    </div>
+
+    <script>
+        const music = document.getElementById("bg-music");
+        const playBtn = document.getElementById("play-btn");
+        const progressFill = document.getElementById("progress-fill");
+        const currentTimeEl = document.getElementById("current-time");
+        const durationEl = document.getElementById("total-duration");
+        const wrapper = document.getElementById("letter-wrapper");
+        
+        const playerCard = document.getElementById("player-card");
+        const musicBadge = document.getElementById("music-badge");
+
+        function formatTime(seconds) {
+            let mins = Math.floor(seconds / 60);
+            let secs = Math.floor(seconds % 60);
+            if (secs < 10) secs = '0' + secs;
+            return mins + ':' + secs;
+        }
+
+        function showFullPlayer() {
+            playerCard.classList.add("active");
+            musicBadge.classList.add("hidden");
+            startMusicOnInteraction(); 
+        }
+
+        function hideFullPlayer() {
+            playerCard.classList.remove("active");
+            musicBadge.classList.remove("hidden");
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(e => console.log("Playback blocked:", e));
+                playBtn.innerText = "⏸";
+            } else {
+                music.pause();
+                playBtn.innerText = "▶";
+            }
+        }
+
+        function toggleLetter() {
+            wrapper.classList.toggle("open");
+            
+            if (wrapper.classList.contains("open")) {
+                showFullPlayer(); 
+                if (music.paused) {
+                    toggleMusic();
+                }
+            } else {
+                hideFullPlayer(); 
+                if (!music.paused) {
+                    toggleMusic();
+                }
+            }
+        }
+
+        function startMusicOnInteraction() {
+            if (music.paused) {
+                music.play()
+                .then(() => {
+                    playBtn.innerText = "⏸";
+                    document.removeEventListener('click', startMusicOnInteraction);
+                    document.removeEventListener('touchstart', startMusicOnInteraction);
+                })
+                .catch(e => console.log("Waiting for true browser user gesture..."));
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            music.play()
+            .then(() => { playBtn.innerText = "⏸"; })
+            .catch(() => {
+                document.addEventListener('click', startMusicOnInteraction);
+                document.addEventListener('touchstart', startMusicOnInteraction);
+            });
+        });
+
+        music.addEventListener("timeupdate", () => {
+            if (music.duration) {
+                const percentage = (music.currentTime / music.duration) * 100;
+                progressFill.style.width = percentage + "%";
+                currentTimeEl.innerText = formatTime(music.currentTime);
+            }
+        });
+
+        music.addEventListener("loadedmetadata", () => {
+            durationEl.innerText = formatTime(music.duration);
+        });
+
+        function seekAudio(event) {
+            const progressBar = event.currentTarget;
+            const clickPositionX = event.offsetX;
+            const totalWidth = progressBar.clientWidth;
+            const clickPercentage = clickPositionX / totalWidth;
+            
+            if (music.duration) {
+                music.currentTime = clickPercentage * music.duration;
+            }
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById("candle-flame");
+            flame.classList.toggle("blown-out");
+            startMusicOnInteraction();
+        }
+    </script>
+</body>
+</html>
